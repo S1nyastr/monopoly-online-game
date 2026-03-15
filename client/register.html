@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Регистрация — Монополия Онлайн</title>
+<link rel="stylesheet" href="styles.css">
+
+<style>
+
+/* ===== УВЕДОМЛЕНИЕ ===== */
+
+.toast {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    min-width: 260px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    color: white;
+    font-size: 14px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all .35s ease;
+    z-index: 9999;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast.success {
+    background: linear-gradient(135deg,#238636,#2ea043);
+}
+
+.toast.error {
+    background: linear-gradient(135deg,#da3633,#f85149);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="auth-container">
+    <h1>Регистрация</h1>
+
+    <form id="register-form">
+        <input type="text" id="username" placeholder="Имя пользователя" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Пароль" required>
+
+        <button type="submit" class="btn btn-primary">
+            Зарегистрироваться
+        </button>
+    </form>
+
+    <p>Уже есть аккаунт? <a href="login.html">Войти</a></p>
+    <a href="index.html" class="back-link">← На главную</a>
+</div>
+
+<!-- Уведомление -->
+<div id="toast" class="toast"></div>
+
+<script>
+
+/* =====================
+   TOAST УВЕДОМЛЕНИЕ
+===================== */
+
+function showToast(message, type = "success") {
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.className = "toast " + type;
+
+    setTimeout(() => {
+        toast.classList.add("show");
+    }, 10);
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3500);
+}
+
+
+/* =====================
+   REGISTER
+===================== */
+
+document.getElementById('register-form').addEventListener('submit', async (e) => {
+
+    e.preventDefault();
+
+    const username = document.getElementById('username').value.trim();
+    const email    = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+
+    if (!username || !email || !password) {
+        showToast("Заполните все поля", "error");
+        return;
+    }
+
+    try {
+
+        const res = await fetch('/api/auth/register', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                username,
+                email,
+                password
+            })
+        });
+
+        const data = await res.json();
+
+        if (res.ok && data.token) {
+
+            localStorage.setItem('token', data.token);
+            localStorage.setItem('user', JSON.stringify(data.user));
+
+            showToast("Регистрация успешна! Вход выполнен.", "success");
+
+            setTimeout(() => {
+                window.location.href = "lobby.html";
+            }, 1200);
+
+        } else {
+
+            showToast(data.error || data.details || "Ошибка регистрации", "error");
+
+        }
+
+    } catch (err) {
+
+        console.error(err);
+        showToast("Ошибка соединения с сервером", "error");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

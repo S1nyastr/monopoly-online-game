@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Настройки профиля — Монополия Онлайн</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    body {
+      background-color: #0d1117;
+      color: #c9d1d9;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .settings-container {
+      max-width: 500px;
+      margin: 60px auto;
+      background: #161b22;
+      padding: 30px;
+      border-radius: 12px;
+      color: #c9d1d9;
+      position: relative;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: #58a6ff;
+      font-size: 14px;
+      margin-bottom: 20px;
+      transition: color 0.2s;
+    }
+
+    .back-btn:hover {
+      color: #1f6feb;
+    }
+
+    .settings-container h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #58a6ff;
+    }
+
+    .settings-container label {
+      display: block;
+      margin: 12px 0 6px;
+      font-size: 14px;
+    }
+
+    .settings-container input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid #30363d;
+      background: #0d1117;
+      color: #c9d1d9;
+      font-size: 14px;
+    }
+
+    .settings-container button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #238636;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      color: white;
+      cursor: pointer;
+      transition: background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .settings-container button:hover {
+      background: #2ea043;
+    }
+
+    .settings-container button:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .avatar-preview {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .avatar-preview img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 2px solid #30363d;
+      object-fit: cover;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      top: 25px;
+      right: 25px;
+      min-width: 260px;
+      max-width: 360px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      color: white;
+      font-size: 14px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: all 0.35s ease;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast.success {
+      background: linear-gradient(135deg, #238636, #2ea043);
+    }
+
+    .toast.error {
+      background: linear-gradient(135deg, #da3633, #f85149);
+    }
+  </style>
+</head>
+<body>
+  <div class="settings-container">
+    <a href="lobby.html" class="back-btn">
+      <i class="fas fa-arrow-left"></i> Назад
+    </a>
+
+    <h2>Настройки профиля</h2>
+
+    <div class="avatar-preview">
+      <img id="avatar-preview" src="https://via.placeholder.com/80?text=?" alt="Аватар">
+    </div>
+
+    <label for="avatar-input">Сменить аватар</label>
+    <input type="file" id="avatar-input" accept="image/png, image/jpeg">
+
+    <label for="username-input">Никнейм</label>
+    <input type="text" id="username-input" placeholder="Ваш никнейм">
+
+    <label for="email-input">Email</label>
+    <input type="email" id="email-input" placeholder="Ваш email">
+
+    <label for="password-input">Новый пароль</label>
+    <input type="password" id="password-input" placeholder="Пароль (не меньше 6 символов)">
+
+    <button id="save-btn" type="button">Сохранить изменения</button>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const token = localStorage.getItem('token');
+    let user = JSON.parse(localStorage.getItem('user') || 'null');
+
+    if (!token || !user) {
+      window.location.href = 'login.html';
+    }
+
+    const usernameInput = document.getElementById('username-input');
+    const emailInput = document.getElementById('email-input');
+    const passwordInput = document.getElementById('password-input');
+    const avatarInput = document.getElementById('avatar-input');
+    const avatarPreview = document.getElementById('avatar-preview');
+    const saveBtn = document.getElementById('save-btn');
+
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = 'toast ' + type;
+
+      setTimeout(() => {
+        toast.classList.add('show');
+      }, 10);
+
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
+    }
+
+    function getAvatarFallback(name = '') {
+      const firstLetter = (name || '?').trim().charAt(0).toUpperCase() || '?';
+      return `https://via.placeholder.com/80?text=${encodeURIComponent(firstLetter)}`;
+    }
+
+    function loadUser() {
+      usernameInput.value = user.username || '';
+      emailInput.value = user.email || '';
+      avatarPreview.src = user.avatar || getAvatarFallback(user.username);
+    }
+
+    loadUser();
+
+    avatarInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        avatarPreview.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    saveBtn.addEventListener('click', async () => {
+      const username = usernameInput.value.trim();
+      const email = emailInput.value.trim();
+      const password = passwordInput.value.trim();
+
+      if (!username || !email) {
+        showToast('Никнейм и email не должны быть пустыми', 'error');
+        return;
+      }
+
+      if (password && password.length < 6) {
+        showToast('Пароль должен быть не менее 6 символов', 'error');
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('username', username);
+      formData.append('email', email);
+
+      if (password.length > 0) {
+        formData.append('password', password);
+      }
+
+      if (avatarInput.files[0]) {
+        formData.append('avatar', avatarInput.files[0]);
+      }
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Сохранение...';
+
+      try {
+        const res = await fetch('/api/user/update', {
+          method: 'PUT',
+          headers: {
+            Authorization: 'Bearer ' + token
+          },
+          body: formData
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          showToast(data.error || 'Ошибка обновления', 'error');
+          return;
+        }
+
+        if (data.user) {
+          user = data.user;
+          localStorage.setItem('user', JSON.stringify(user));
+
+          // если захочешь потом обновлять токен после смены username —
+          // можно будет добавить это на сервере, но для текущей логики это не обязательно
+          passwordInput.value = '';
+          avatarInput.value = '';
+
+          loadUser();
+          showToast('Профиль успешно обновлён!', 'success');
+        } else {
+          showToast('Ошибка обновления профиля', 'error');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Ошибка сервера', 'error');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Сохранить изменения';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Монополия Онлайн — Лобби</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<script src="/socket.io/socket.io.js"></script>
+
+<style>
+.chat-column {
+  width: 420px;
+  background: #161b22;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  background: #0d1117;
+  max-height: 70vh;
+  border-radius: 0 0 12px 12px;
+}
+
+.chat-msg {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  max-width: 100%;
+  font-size: 14px;
+  line-height: 1.4;
+  background: #1b222c;
+  color: #c9d1d9;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.chat-msg-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.chat-msg-avatar-link {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.chat-msg-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #30363d;
+  object-fit: cover;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.chat-msg-avatar:hover {
+  transform: scale(1.04);
+  border-color: #58a6ff;
+}
+
+.chat-msg-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-msg-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 2px;
+}
+
+.chat-msg-user-link {
+  color: #58a6ff;
+  text-decoration: none;
+  font-weight: 700;
+  transition: color 0.15s ease;
+}
+
+.chat-msg-user-link:hover {
+  color: #79c0ff;
+  text-decoration: underline;
+}
+
+.chat-msg-time {
+  opacity: .65;
+  font-size: 12px;
+}
+
+.chat-msg-text {
+  word-break: break-word;
+}
+
+.chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  background: #161b22;
+  border-top: 1px solid #30363d;
+  border-radius: 0 0 12px 12px;
+}
+
+.chat-form input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #30363d;
+  background: #0d1117;
+  color: #c9d1d9;
+  font-size: 14px;
+  outline: none;
+}
+
+.chat-form button {
+  background: #388bfd;
+  border: none;
+  color: white;
+  padding: 0 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.2s;
+}
+
+.chat-form button:hover {
+  background: #1c6de0;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #161b22;
+  padding: 20px;
+  border-radius: 12px;
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #c9d1d9;
+}
+
+.modal-content select {
+  padding: 6px;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  color: white;
+  border-radius: 6px;
+}
+
+.modal-content button {
+  padding: 6px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  background: #388bfd;
+  color: white;
+}
+
+.lobby-avatars {
+  display:flex;
+  gap:6px;
+  align-items:center;
+  margin-top:8px;
+  flex-wrap:wrap;
+}
+
+.lobby-avatar-small {
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:2px solid #30363d;
+  object-fit:cover;
+}
+
+.lobby-avatar-empty {
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:2px dashed #30363d;
+  opacity:.55;
+}
+
+.lobby-buttons {
+  display:flex;
+  gap:8px;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap: wrap;
+}
+
+.start-btn,
+.delete-btn {
+  border:none;
+  padding:10px 12px;
+  border-radius:8px;
+  cursor:pointer;
+  color:white;
+}
+
+.start-btn { background:#238636; }
+.start-btn:hover { background:#2ea043; }
+
+.delete-btn { background:#da3633; }
+.delete-btn:hover { background:#f85149; }
+
+.join-btn {
+  background:#388bfd;
+  color:#fff;
+  border:none;
+  padding:10px 12px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.join-btn:hover {
+  background:#1c6de0;
+}
+
+.return-game-box {
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(56,139,253,.16), rgba(28,109,224,.12));
+  border: 1px solid rgba(88,166,255,.28);
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.return-game-box.show {
+  display: flex;
+}
+
+.return-game-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #c9d1d9;
+}
+
+.return-game-title {
+  font-weight: 800;
+  color: #f0f6fc;
+}
+
+.return-game-sub {
+  font-size: 13px;
+  opacity: .85;
+}
+
+.return-game-btn {
+  border: none;
+  background: #238636;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.return-game-btn:hover {
+  background: #2ea043;
+}
+
+.room-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #8b949e;
+}
+
+.room-status-badge.playing {
+  color: #79c0ff;
+}
+
+.room-status-badge.waiting {
+  color: #8b949e;
+}
+</style>
+</head>
+
+<body class="lobby-layout">
+
+<aside class="left-menu">
+  <div class="logo">
+    <a href="index.html">
+      <img src="photo/logo.png" alt="Логотип" />
+    </a>
+  </div>
+
+  <nav class="menu-icons">
+    <a href="index.html"><i class="fas fa-home"></i></a>
+    <a href="lobby.html" class="active"><i class="fas fa-gamepad"></i></a>
+    <a href="market.html"><i class="fas fa-shopping-cart"></i></a>
+    <a href="friends.html"><i class="fas fa-user-friends"></i></a>
+  </nav>
+
+  <div class="bottom-profile">
+    <a href="profile.html">
+      <img id="user-avatar" src="https://via.placeholder.com/48?text=?" class="avatar" />
+    </a>
+    <div class="profile-info">
+      <span id="username-display">Загрузка...</span>
+      <a href="settings.html"><i class="fas fa-cog"></i></a>
+    </div>
+    <button id="logout-btn" class="logout" type="button">Выйти</button>
+  </div>
+</aside>
+
+<div class="main-content">
+  <div class="lobby-grid">
+    <section class="chat-column">
+      <div class="chat-header">
+        <h2>Чат</h2>
+        <span>Онлайн: <strong id="online-count">0</strong></span>
+      </div>
+
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-msg">Добро пожаловать в чат!</div>
+      </div>
+
+      <form class="chat-form" id="chat-form">
+        <input type="text" id="chat-input" placeholder="Введите сообщение..." autocomplete="off" />
+        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+      </form>
+    </section>
+
+    <section class="lobbies-column">
+      <div id="returnGameBox" class="return-game-box">
+        <div class="return-game-info">
+          <div class="return-game-title">У тебя есть активная игра</div>
+          <div id="returnGameSub" class="return-game-sub">Можно вернуться в незавершённый матч</div>
+        </div>
+        <button id="returnGameBtn" class="return-game-btn" type="button">Вернуться в игру</button>
+      </div>
+
+      <div class="lobbies-header">
+        <h2>Ожидают игры: <span id="waiting-games">0</span></h2>
+        <button class="create-btn" type="button">Создать игру</button>
+      </div>
+
+      <div class="lobbies-list" id="lobbies-list"></div>
+    </section>
+  </div>
+</div>
+
+<div class="modal" id="createModal">
+  <div class="modal-content">
+    <h3>Создание игры</h3>
+
+    <label>Режим</label>
+    <select id="gameMode">
+      <option value="classic">Обычная</option>
+      <option value="fast">Быстрая</option>
+      <option value="retro">Ретро</option>
+    </select>
+
+    <label>Игроков</label>
+    <select id="playerCount">
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5">5</option>
+      <option value="6">6</option>
+    </select>
+
+    <label><input type="checkbox" id="privateRoom"> Приватная</label>
+    <label><input type="checkbox" id="autoStart"> Автостарт</label>
+
+    <button id="confirmCreate" type="button">Создать</button>
+    <button id="closeModal" type="button">Отмена</button>
+  </div>
+</div>
+
+<script>
+const socket = io();
+
+/* =========================
+   AUTH
+========================= */
+let user = JSON.parse(localStorage.getItem('user') || 'null');
+const token = localStorage.getItem('token');
+
+if (!token || !user) window.location.href = 'index.html';
+
+const myId = String(user.id || user._id || user.userId || '');
+if (!myId) {
+  localStorage.clear();
+  window.location.href = 'login.html';
+}
+
+document.getElementById('username-display').textContent = user.username || 'Гость';
+document.getElementById('user-avatar').src = user.avatar || '/uploads/avatars/default.png';
+
+document.getElementById('logout-btn').onclick = () => {
+  localStorage.clear();
+  window.location.href = 'login.html';
+};
+
+/* =========================
+   RETURN TO GAME
+========================= */
+const returnGameBox = document.getElementById('returnGameBox');
+const returnGameBtn = document.getElementById('returnGameBtn');
+const returnGameSub = document.getElementById('returnGameSub');
+
+let activeReturnRoomId = null;
+
+function getStoredRoomId() {
+  return String(localStorage.getItem('lastRoomId') || '').trim();
+}
+
+function clearStoredRoomId() {
+  localStorage.removeItem('lastRoomId');
+  activeReturnRoomId = null;
+  returnGameBox.classList.remove('show');
+}
+
+function showReturnToGame(room) {
+  if (!room?._id) return;
+
+  activeReturnRoomId = String(room._id);
+
+  const modeText = prettyMode(room.mode);
+  const playersCount = Array.isArray(room.players) ? room.players.length : 0;
+  const maxPlayers = Number(room.maxPlayers || 0);
+  const statusText = room.game?.status === 'playing' ? 'Игра уже идёт' : 'Можно вернуться в комнату';
+
+  returnGameSub.textContent = `${modeText} • ${playersCount}/${maxPlayers} • ${statusText}`;
+  returnGameBox.classList.add('show');
+}
+
+returnGameBtn.addEventListener('click', () => {
+  const roomId = activeReturnRoomId || getStoredRoomId();
+  if (!roomId) return;
+  window.location.href = `game.html?room=${encodeURIComponent(roomId)}`;
+});
+
+/* =========================
+   CHAT
+========================= */
+const chatForm = document.getElementById('chat-form');
+const chatInput = document.getElementById('chat-input');
+const chatMessages = document.getElementById('chat-messages');
+const onlineCountEl = document.getElementById('online-count');
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, (m) => {
+    const map = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#039;'
+    };
+    return map[m];
+  });
+}
+
+function clearWelcomeIfNeeded() {
+  const onlyWelcome =
+    chatMessages.children.length === 1 &&
+    chatMessages.textContent.includes('Добро пожаловать в чат!');
+
+  if (onlyWelcome) {
+    chatMessages.innerHTML = '';
+  }
+}
+
+function getProfileLink(userId) {
+  const safeId = encodeURIComponent(String(userId || ''));
+  return safeId ? `profile.html?id=${safeId}` : 'profile.html';
+}
+
+function renderChatMessage(msg) {
+  if (!msg || !msg.text) return;
+
+  const div = document.createElement('div');
+  div.className = 'chat-msg';
+
+  const username = escapeHtml(msg.username || 'Гость');
+  const text = escapeHtml(msg.text || '');
+  const time = escapeHtml(msg.time || '');
+  const avatar = escapeHtml(msg.avatar || '/uploads/avatars/default.png');
+  const profileLink = getProfileLink(msg.userId);
+
+  div.innerHTML = `
+    <div class="chat-msg-row">
+      <a class="chat-msg-avatar-link" href="${profileLink}" title="Открыть профиль">
+        <img class="chat-msg-avatar" src="${avatar}" alt="${username}">
+      </a>
+
+      <div class="chat-msg-body">
+        <div class="chat-msg-top">
+          <a class="chat-msg-user-link" href="${profileLink}" title="Открыть профиль">
+            ${username}
+          </a>
+          ${time ? `<span class="chat-msg-time">${time}</span>` : ''}
+        </div>
+        <div class="chat-msg-text">${text}</div>
+      </div>
+    </div>
+  `;
+
+  chatMessages.appendChild(div);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+chatForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const text = chatInput.value.trim();
+  if (!text) return;
+
+  socket.emit('chatMessage', {
+    userId: myId,
+    username: user.username || 'Гость',
+    avatar: user.avatar || '/uploads/avatars/default.png',
+    text
+  });
+
+  chatInput.value = '';
+  chatInput.focus();
+});
+
+socket.on('chatHistory', (messages) => {
+  chatMessages.innerHTML = '';
+
+  if (!Array.isArray(messages) || messages.length === 0) {
+    chatMessages.innerHTML = `<div class="chat-msg">Добро пожаловать в чат!</div>`;
+    return;
+  }
+
+  messages.forEach((msg) => renderChatMessage(msg));
+});
+
+socket.on('chatMessage', (msg) => {
+  clearWelcomeIfNeeded();
+  renderChatMessage(msg);
+});
+
+socket.on('onlineUpdate', (count) => {
+  onlineCountEl.textContent = String(count || 0);
+});
+
+/* =========================
+   MODAL CREATE ROOM
+========================= */
+const modal = document.getElementById('createModal');
+
+document.querySelector('.create-btn').onclick = () => {
+  modal.style.display = 'flex';
+};
+
+document.getElementById('closeModal').onclick = () => {
+  modal.style.display = 'none';
+};
+
+document.getElementById('confirmCreate').onclick = () => {
+  socket.emit('createRoom', {
+    mode: document.getElementById('gameMode').value,
+    maxPlayers: parseInt(document.getElementById('playerCount').value, 10),
+    isPrivate: document.getElementById('privateRoom').checked,
+    autoStart: document.getElementById('autoStart').checked,
+    userId: myId,
+    username: user.username,
+    avatar: user.avatar || '/uploads/avatars/default.png'
+  });
+
+  modal.style.display = 'none';
+};
+
+/* =========================
+   ROOMS LIST RENDER
+========================= */
+function prettyMode(m) {
+  if (m === 'classic') return 'Обычная';
+  if (m === 'fast') return 'Быстрая';
+  if (m === 'retro') return 'Ретро';
+  return m || 'Игра';
+}
+
+socket.on('roomsList', (rooms) => {
+  const list = document.getElementById('lobbies-list');
+  list.innerHTML = '';
+
+  const allRooms = Array.isArray(rooms) ? rooms : [];
+  const storedRoomId = getStoredRoomId();
+
+  let foundReturnRoom = null;
+
+  const visibleRooms = allRooms.filter((room) => {
+    const status = room?.game?.status || 'waiting';
+    return status !== 'finished';
+  });
+
+  const publicRooms = visibleRooms.filter(r => !r.isPrivate);
+  document.getElementById('waiting-games').textContent = String(publicRooms.length);
+
+  for (const room of visibleRooms) {
+    const roomId = String(room._id || '');
+    const roomPlayers = Array.isArray(room.players) ? room.players : [];
+    const maxPlayers = Number(room.maxPlayers || 0);
+    const amInRoom = roomPlayers.some(p => String(p.userId || '') === myId);
+    const isCreator = Boolean(room.creator?.userId && String(room.creator.userId) === myId);
+    const roomStatus = room?.game?.status || 'waiting';
+
+    if (storedRoomId && roomId === storedRoomId && amInRoom && roomStatus !== 'finished') {
+      foundReturnRoom = room;
+    }
+
+    if (room.isPrivate) continue;
+
+    const div = document.createElement('div');
+    div.className = 'lobby-card';
+
+    const avatarsHTML = [];
+
+    roomPlayers.forEach(p => {
+      avatarsHTML.push(
+        `<img src="${p.avatar || '/uploads/avatars/default.png'}" class="lobby-avatar-small" alt="">`
+      );
+    });
+
+    const emptySlots = Math.max(0, maxPlayers - roomPlayers.length);
+    for (let i = 0; i < emptySlots; i++) {
+      avatarsHTML.push(`<div class="lobby-avatar-empty"></div>`);
+    }
+
+    let buttons = '';
+
+    if (roomStatus === 'playing' && amInRoom) {
+      buttons += `<button class="join-btn return-btn" type="button">Вернуться</button>`;
+    } else if (isCreator) {
+      if (!room.autoStart && roomStatus !== 'playing') {
+        buttons += `<button class="start-btn" type="button">Начать</button>`;
+      }
+      buttons += `<button class="delete-btn" type="button">Удалить</button>`;
+    } else {
+      if (!amInRoom && roomPlayers.length < maxPlayers && roomStatus !== 'playing') {
+        buttons += `<button class="join-btn" type="button">Войти</button>`;
+      }
+    }
+
+    div.innerHTML = `
+      <div class="lobby-info">
+        <h4>${prettyMode(room.mode)}
+          <span style="opacity:.6;font-weight:400">
+            (${roomPlayers.length}/${maxPlayers})
+          </span>
+        </h4>
+        <div class="lobby-avatars">${avatarsHTML.join('')}</div>
+        <div class="room-status-badge ${roomStatus === 'playing' ? 'playing' : 'waiting'}">
+          ${roomStatus === 'playing' ? 'Игра идёт' : 'Ожидание игроков'}
+        </div>
+      </div>
+      <div class="lobby-buttons">${buttons}</div>
+    `;
+
+    const joinBtn = div.querySelector('.join-btn:not(.return-btn)');
+    if (joinBtn) {
+      joinBtn.onclick = () => {
+        socket.emit('joinRoom', {
+          roomId: room._id,
+          user: {
+            userId: myId,
+            username: user.username,
+            avatar: user.avatar || '/uploads/avatars/default.png'
+          }
+        });
+        localStorage.setItem('lastRoomId', roomId);
+      };
+    }
+
+    const returnBtn = div.querySelector('.return-btn');
+    if (returnBtn) {
+      returnBtn.onclick = () => {
+        localStorage.setItem('lastRoomId', roomId);
+        window.location.href = `game.html?room=${encodeURIComponent(roomId)}`;
+      };
+    }
+
+    const startBtn = div.querySelector('.start-btn');
+    if (startBtn) {
+      startBtn.onclick = () => {
+        localStorage.setItem('lastRoomId', roomId);
+        socket.emit('manualStart', { roomId: room._id, userId: myId });
+      };
+    }
+
+    const deleteBtn = div.querySelector('.delete-btn');
+    if (deleteBtn) {
+      deleteBtn.onclick = () => {
+        if (storedRoomId === roomId) {
+          clearStoredRoomId();
+        }
+        socket.emit('deleteRoom', { roomId: room._id, userId: myId });
+      };
+    }
+
+    list.appendChild(div);
+  }
+
+  if (foundReturnRoom) {
+    showReturnToGame(foundReturnRoom);
+  } else {
+    const storedId = getStoredRoomId();
+    if (storedId) {
+      const roomStillExists = allRooms.some(r => String(r._id || '') === storedId);
+      if (!roomStillExists) {
+        clearStoredRoomId();
+      } else {
+        const sameRoom = allRooms.find(r => String(r._id || '') === storedId);
+        if (sameRoom?.game?.status === 'finished') {
+          clearStoredRoomId();
+        } else {
+          returnGameBox.classList.remove('show');
+        }
+      }
+    } else {
+      returnGameBox.classList.remove('show');
+    }
+  }
+});
+
+/* =========================
+   START GAME REDIRECT
+========================= */
+socket.on('startGame', (data) => {
+  const roomId =
+    typeof data === 'string'
+      ? data
+      : (data?.roomId || data?._id || data?.id);
+
+  if (!roomId) return alert("Ошибка: roomId не пришёл");
+
+  localStorage.setItem('lastRoomId', String(roomId));
+  window.location.href = `game.html?room=${encodeURIComponent(String(roomId))}`;
+});
+</script>
+
+</body>
+</html>

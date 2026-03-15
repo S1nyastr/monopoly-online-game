@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Монополия Онлайн — Играй с друзьями бесплатно</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;700;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="home-page">
+
+<div id="leftMenuContainer"></div>
+
+<header class="header">
+    <div class="container header-inner">
+
+        <a href="index.html" class="logo-link">
+            <img src="photo/logo.png" alt="Монополия Онлайн" class="logo-img">
+        </a>
+
+        <nav class="nav" id="mainNav">
+            <a href="index.html" class="nav-link active">Главная</a>
+            <a href="lobby.html" class="nav-link">Лобби</a>
+            <a href="market.html" class="nav-link">Торговая площадка</a>
+        </nav>
+
+        <div id="authBlock">
+            <a href="login.html" class="btn btn-outline login-btn">Войти</a>
+        </div>
+
+    </div>
+</header>
+
+<main id="mainContent" class="home-main">
+
+    <section class="hero hero-upgraded">
+        <div class="hero-bg-orb orb-1"></div>
+        <div class="hero-bg-orb orb-2"></div>
+        <div class="hero-grid"></div>
+
+        <div class="container hero-shell">
+            <div class="hero-copy reveal">
+                <div class="hero-badge">
+                    <i class="fas fa-dice"></i>
+                    Онлайн-монополия нового уровня
+                </div>
+
+                <h1>Играй в Монополию <span>с друзьями</span> в современном формате</h1>
+
+                <p class="hero-text">
+                    Создавай комнаты, общайся в чате, соревнуйся за лидерство и собирай
+                    свою коллекцию фишек, аватаров и редких игровых предметов.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="register.html" id="startBtn" class="btn btn-primary large">
+                        НАЧАТЬ ИГРУ
+                    </a>
+
+                    <a href="#preview" class="btn btn-outline hero-secondary-btn">
+                        Посмотреть возможности
+                    </a>
+                </div>
+
+                <div class="hero-stats reveal delay-1">
+                    <div class="hero-stat">
+                        <strong>Онлайн</strong>
+                        <span>игра с друзьями</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>Комнаты</strong>
+                        <span>публичные и приватные</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>Чат</strong>
+                        <span>в реальном времени</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual reveal delay-2">
+    <div class="hero-side-panel">
+        <div class="hero-side-top">
+            <div class="hero-side-badge">
+                <span class="live-dot"></span>
+                Онлайн-платформа
+            </div>
+            <div class="hero-side-chip">v0.1 beta</div>
+        </div>
+
+        <div class="hero-side-card hero-side-main">
+            <div class="hero-side-header">
+                <h3>Почему здесь интересно играть</h3>
+                <p>Современная онлайн-монополия с комнатами, чатом и кастомным стилем.</p>
+            </div>
+
+            <div class="hero-side-grid">
+                <div class="hero-side-item">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <strong>Мультиплеер</strong>
+                        <span>Играй с друзьями и другими игроками</span>
+                    </div>
+                </div>
+
+                <div class="hero-side-item">
+                    <i class="fas fa-comments"></i>
+                    <div>
+                        <strong>Живой чат</strong>
+                        <span>Общение в лобби и прямо во время партии</span>
+                    </div>
+                </div>
+
+                <div class="hero-side-item">
+                    <i class="fas fa-gamepad"></i>
+                    <div>
+                        <strong>Свои комнаты</strong>
+                        <span>Создавай приватные и открытые игры</span>
+                    </div>
+                </div>
+
+                <div class="hero-side-item">
+                    <i class="fas fa-user-circle"></i>
+                    <div>
+                        <strong>Профиль игрока</strong>
+                        <span>Аватар, статистика и развитие аккаунта</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-side-bottom">
+            <div class="hero-side-mini">
+                <span>Режимы</span>
+                <b>Обычная / Быстрая / Ретро</b>
+            </div>
+
+            <div class="hero-side-mini">
+                <span>Доступ</span>
+                <b>Браузер, без установки</b>
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+    </section>
+
+    <section class="home-strip reveal">
+        <div class="container home-strip-inner">
+            <div class="strip-item">
+                <i class="fas fa-bolt"></i>
+                <span>Быстрый вход в игру</span>
+            </div>
+            <div class="strip-item">
+                <i class="fas fa-users"></i>
+                <span>Удобные комнаты для друзей</span>
+            </div>
+            <div class="strip-item">
+                <i class="fas fa-star"></i>
+                <span>Кастомные фишки и профили</span>
+            </div>
+            <div class="strip-item">
+                <i class="fas fa-layer-group"></i>
+                <span>Уникальное оформление поля</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="showcase-section" id="preview">
+        <div class="container">
+            <div class="section-heading reveal">
+                <span class="section-kicker">Предпросмотр</span>
+                <h2>Как выглядит игра</h2>
+                <p>Более атмосферный интерфейс, лобби, чат и игровое поле в едином стиле.</p>
+            </div>
+
+            <div class="showcase-grid">
+                <div class="showcase-main reveal delay-1">
+                    <img src="photo/game-screenshot.jpg" class="game-screenshot" alt="Скриншот игры">
+                </div>
+
+                <div class="showcase-slider reveal delay-2">
+                    <div class="slider-head">
+                        <h3>Возможности</h3>
+                        <div class="slider-controls">
+                            <button type="button" class="slider-btn" id="slidePrev">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button type="button" class="slider-btn" id="slideNext">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="feature-slider-window">
+                        <div class="feature-slider-track" id="featureTrack">
+                            <div class="feature-slide active">
+                                <div class="feature-slide-icon"><i class="fas fa-gamepad"></i></div>
+                                <h4>Лобби и комнаты</h4>
+                                <p>Создавай свою игру, приглашай друзей или заходи в открытые комнаты.</p>
+                            </div>
+
+                            <div class="feature-slide">
+                                <div class="feature-slide-icon"><i class="fas fa-comments"></i></div>
+                                <h4>Общение в реальном времени</h4>
+                                <p>Чат в лобби и прямо во время партии делает игру более живой.</p>
+                            </div>
+
+                            <div class="feature-slide">
+                                <div class="feature-slide-icon"><i class="fas fa-user-circle"></i></div>
+                                <h4>Профили игроков</h4>
+                                <p>Собственный аккаунт, аватар, статистика и развитие профиля.</p>
+                            </div>
+
+                            <div class="feature-slide">
+                                <div class="feature-slide-icon"><i class="fas fa-store"></i></div>
+                                <h4>Маркет и инвентарь</h4>
+                                <p>Позже здесь появятся редкие предметы, коллекции и кастомизация.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slider-dots" id="sliderDots"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stats-card reveal">
+                    <span class="stats-number">24/7</span>
+                    <p>Доступ к игре из браузера без установки</p>
+                </div>
+                <div class="stats-card reveal delay-1">
+                    <span class="stats-number">PvP</span>
+                    <p>Соревнование с друзьями и другими игроками</p>
+                </div>
+                <div class="stats-card reveal delay-2">
+                    <span class="stats-number">Live</span>
+                    <p>Чат, комнаты и обновления в реальном времени</p>
+                </div>
+                <div class="stats-card reveal delay-3">
+                    <span class="stats-number">Style</span>
+                    <p>Уникальный визуальный стиль и кастомные карточки</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features features-upgraded">
+        <div class="container">
+            <div class="section-heading reveal">
+                <span class="section-kicker">Почему это интересно</span>
+                <h2>Почему вам понравится играть у нас?</h2>
+                <p>Мы делаем не просто веб-страницу, а атмосферную онлайн-игру с характером.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-item reveal">
+                    <div class="feature-icon"><i class="fas fa-gift"></i></div>
+                    <h3>Это бесплатно</h3>
+                    <p>Создайте аккаунт и начните играть без подписок и скрытых платежей.</p>
+                </div>
+
+                <div class="feature-item reveal delay-1">
+                    <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Играй где угодно</h3>
+                    <p>Открывай сайт на компьютере или ноутбуке и подключайся за секунды.</p>
+                </div>
+
+                <div class="feature-item reveal delay-2">
+                    <div class="feature-icon"><i class="fas fa-users"></i></div>
+                    <h3>Мультиплеер</h3>
+                    <p>Публичные и приватные комнаты для партий с друзьями и другими игроками.</p>
+                </div>
+
+                <div class="feature-item reveal">
+                    <div class="feature-icon"><i class="fas fa-comments"></i></div>
+                    <h3>Чат</h3>
+                    <p>Общайтесь в лобби и в игре, обсуждайте сделки и стройте стратегию.</p>
+                </div>
+
+                <div class="feature-item reveal delay-1">
+                    <div class="feature-icon"><i class="fas fa-box-open"></i></div>
+                    <h3>Инвентарь</h3>
+                    <p>Разблокируйте фишки, аватары, темы доски и редкие визуальные элементы.</p>
+                </div>
+
+                <div class="feature-item reveal delay-2">
+                    <div class="feature-icon"><i class="fas fa-crown"></i></div>
+                    <h3>Рейтинг</h3>
+                    <p>Развивайте аккаунт, побеждайте чаще и двигайтесь от новичка к магнату.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section reveal">
+        <div class="container">
+            <div class="cta-card">
+                <div class="cta-copy">
+                    <span class="section-kicker">Готов начать?</span>
+                    <h2>Собери друзей и начни свою первую партию уже сейчас</h2>
+                    <p>
+                        Зарегистрируйся, заходи в лобби и запускай игру с обновлённым интерфейсом,
+                        чатом и кастомным игровым полем.
+                    </p>
+                </div>
+
+                <div class="cta-actions">
+                    <a href="register.html" id="bottomStartBtn" class="btn btn-primary large">
+                        СОЗДАТЬ АККАУНТ
+                    </a>
+                    <a href="lobby.html" class="btn btn-outline">
+                        Открыть лобби
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <a href="index.html" class="logo-link">
+            <img src="photo/logo.png" class="footer-logo-img" alt="Логотип">
+        </a>
+    </div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const user = JSON.parse(localStorage.getItem("user") || "null");
+    const leftMenuContainer = document.getElementById("leftMenuContainer");
+    const authBlock = document.getElementById("authBlock");
+    const startBtn = document.getElementById("startBtn");
+    const bottomStartBtn = document.getElementById("bottomStartBtn");
+
+    if (user) {
+        leftMenuContainer.innerHTML = `
+        <aside class="left-menu">
+          <div class="logo">
+            <a href="index.html">
+              <img src="photo/logo.png" alt="Логотип" />
+            </a>
+          </div>
+
+          <nav class="menu-icons">
+            <a href="index.html" class="active">
+              <i class="fas fa-home"></i>
+            </a>
+
+            <a href="lobby.html">
+              <i class="fas fa-gamepad"></i>
+            </a>
+
+            <a href="market.html">
+              <i class="fas fa-shopping-cart"></i>
+            </a>
+
+            <a href="friends.html">
+              <i class="fas fa-user-friends"></i>
+            </a>
+          </nav>
+
+          <div class="bottom-profile">
+            <a href="profile.html">
+              <img id="user-avatar" class="avatar" />
+            </a>
+            <div class="profile-info">
+              <span id="username-display">${user.username}</span>
+              <a href="settings.html"><i class="fas fa-cog"></i></a>
+            </div>
+            <button id="logout-btn" class="logout" type="button">Выйти</button>
+          </div>
+        </aside>
+        `;
+
+        document.body.classList.add("with-menu");
+
+        startBtn.href = "lobby.html";
+        bottomStartBtn.href = "lobby.html";
+        authBlock.innerHTML = `<span class="username">${user.username}</span>`;
+
+        const avatarImg = document.getElementById("user-avatar");
+        avatarImg.src = user.avatar ? user.avatar : "https://via.placeholder.com/48?text=?";
+
+        document.getElementById("logout-btn").addEventListener("click", () => {
+            localStorage.removeItem("user");
+            localStorage.removeItem("token");
+            window.location.href = "index.html";
+        });
+    } else {
+        startBtn.href = "register.html";
+        bottomStartBtn.href = "register.html";
+    }
+
+    const revealItems = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("revealed");
+            }
+        });
+    }, { threshold: 0.18 });
+
+    revealItems.forEach(item => observer.observe(item));
+
+    const slides = Array.from(document.querySelectorAll(".feature-slide"));
+    const dotsWrap = document.getElementById("sliderDots");
+    const prevBtn = document.getElementById("slidePrev");
+    const nextBtn = document.getElementById("slideNext");
+    let currentSlide = 0;
+
+    function renderDots() {
+        dotsWrap.innerHTML = "";
+        slides.forEach((_, index) => {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "slider-dot" + (index === currentSlide ? " active" : "");
+            dot.addEventListener("click", () => goToSlide(index));
+            dotsWrap.appendChild(dot);
+        });
+    }
+
+    function goToSlide(index) {
+        slides[currentSlide].classList.remove("active");
+        currentSlide = (index + slides.length) % slides.length;
+        slides[currentSlide].classList.add("active");
+        renderDots();
+    }
+
+    prevBtn?.addEventListener("click", () => goToSlide(currentSlide - 1));
+    nextBtn?.addEventListener("click", () => goToSlide(currentSlide + 1));
+
+    setInterval(() => {
+        goToSlide(currentSlide + 1);
+    }, 5000);
+
+    renderDots();
+
+    const hero = document.querySelector(".hero-upgraded");
+    hero?.addEventListener("mousemove", (e) => {
+        const rect = hero.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+        const y = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
+
+        const visual = hero.querySelector(".hero-visual");
+        if (visual) {
+            visual.style.transform = `translateY(-4px) rotateX(${-y * 0.35}deg) rotateY(${x * 0.35}deg)`;
+        }
+    });
+
+    hero?.addEventListener("mouseleave", () => {
+        const visual = hero.querySelector(".hero-visual");
+        if (visual) {
+            visual.style.transform = "";
+        }
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Монополия Онлайн — Игра</title>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="game.css" />
+
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body class="game-page">
+
+  <div class="game-wrap">
+
+    <!-- ЛЕВАЯ ПАНЕЛЬ -->
+    <aside class="game-left">
+      <div class="panel-title">Игроки</div>
+
+      <div id="playersList" class="players-list">
+        <!-- заполняется JS -->
+      </div>
+
+      <div class="panel-title left-chat-title">Чат</div>
+
+      <div class="chat-shell">
+        <div class="messages" id="chatMessages"></div>
+
+        <form class="chat-form" id="chatForm">
+          <input id="chatInput" type="text" placeholder="Напиши сообщение..." autocomplete="off" />
+          <button type="submit" class="chat-send">➤</button>
+        </form>
+      </div>
+
+      <button id="backToLobbyBtn" class="back-lobby-btn" type="button">
+        ← Вернуться в лобби
+      </button>
+    </aside>
+
+    <!-- ЦЕНТР -->
+    <main class="game-center">
+      <div class="board-stage">
+
+        <div class="board-placeholder">
+          <div class="board-title">Поле игры</div>
+          <div class="board-sub">Сетка 40 клеток</div>
+        </div>
+
+        <div class="yt-watch">
+          <div class="yt-controls">
+            <input id="ytUrl" type="text" placeholder="Вставь ссылку YouTube..." />
+            <button id="ytLoad">▶ Загрузить</button>
+          </div>
+
+          <div id="ytPlayer"></div>
+        </div>
+
+        <div id="monoBoard" class="mono-board"></div>
+        <div id="tokens" class="tokens-layer"></div>
+
+        <div class="game-center-ui">
+          <div class="center-turn-box">
+            <div class="center-turn-top">
+              <div id="turnHint" class="center-turn-text">Загрузка...</div>
+            </div>
+
+            <button id="rollDice" class="roll-btn center-roll-btn" disabled>
+              🎲 Бросить кубики
+            </button>
+
+            <div class="dice-box center-dice-box" id="diceResult">🎲 0 + 0</div>
+          </div>
+
+          <div class="center-log-box">
+            <div class="panel-title center-log-title">Лог матча</div>
+            <div class="messages center-log-messages" id="logMessages"></div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ПРАВАЯ ПАНЕЛЬ -->
+    <aside class="game-right">
+      <div class="panel-title">Информация</div>
+
+      <div class="info-card">
+        <div class="info-row">
+          <span>Режим:</span>
+          <b id="modeLabel">—</b>
+        </div>
+
+        <div class="info-row">
+          <span>Время игры:</span>
+          <b id="gameTime">00:00</b>
+        </div>
+
+        <div class="info-row">
+          <span>Всего ходов:</span>
+          <b id="totalMoves">0</b>
+        </div>
+
+        <div class="info-row">
+          <span>Кругов (START):</span>
+          <b id="totalRounds">0</b>
+        </div>
+      </div>
+
+      <div class="info-card small">
+        <div class="muted">Подсказка</div>
+        <div class="tip">
+          Ходить может только игрок, у которого сейчас ход.
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- HUD прогресса уровня / EXP -->
+  <div id="playerProgressHud"></div>
+
+  <!-- Экран завершения матча -->
+  <div id="endGameScreenRoot"></div>
+
+  <!-- Глобальные кастомные модалки / уведомления -->
+  <div id="appModalRoot"></div>
+  <div id="gameToastStack" class="game-toast-stack"></div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="scripts/game.js"></script>
+</body>
+</html>

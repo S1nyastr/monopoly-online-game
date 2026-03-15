@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Друзья</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="with-menu">
+
+<!-- ЛЕВОЕ МЕНЮ -->
+<aside class="left-menu">
+  <div class="logo">
+    <a href="index.html">
+      <img src="photo/logo.png" />
+    </a>
+  </div>
+
+<nav class="menu-icons">
+  <a href="index.html"><i class="fas fa-home"></i></a>
+  <a href="lobby.html"><i class="fas fa-gamepad"></i></a>
+  <a href="market.html"><i class="fas fa-shopping-cart"></i></a>
+  <a href="friends.html" class="active"><i class="fas fa-user-friends"></i></a>
+</nav>
+
+  <div class="bottom-profile">
+    <a href="profile.html">
+      <img id="sidebar-avatar" class="avatar">
+    </a>
+    <div class="profile-info">
+      <span id="sidebar-username"></span>
+      <a href="settings.html"><i class="fas fa-cog"></i></a>
+    </div>
+    <button id="logout-btn" class="logout">Выйти</button>
+  </div>
+</aside>
+
+
+<main class="friends-wrapper">
+
+    <div class="friends-card">
+        <h1>Мои друзья</h1>
+        <div id="friends-list" class="friends-list"></div>
+    </div>
+
+</main>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (!user) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    // Боковое меню
+    const avatar = user.avatar || "https://via.placeholder.com/100?text=?";
+    document.getElementById("sidebar-avatar").src = avatar;
+    document.getElementById("sidebar-username").textContent = user.username;
+
+    const friendsList = document.getElementById("friends-list");
+
+    if (!user.friends || user.friends.length === 0) {
+        friendsList.innerHTML = `
+            <div class="empty-friends">
+                <i class="fas fa-user-friends"></i>
+                <p>У вас пока нет друзей</p>
+            </div>
+        `;
+    } else {
+
+        user.friends.forEach((friend, index) => {
+
+            const friendItem = document.createElement("div");
+            friendItem.classList.add("friend-item");
+
+            friendItem.innerHTML = `
+                <div class="friend-info">
+                    <img src="${friend.avatar || 'https://via.placeholder.com/50?text=?'}" class="friend-avatar">
+                    <span>${friend.username}</span>
+                </div>
+                <button class="remove-friend" data-index="${index}">
+                    Удалить
+                </button>
+            `;
+
+            friendsList.appendChild(friendItem);
+        });
+
+    }
+
+    // Удаление друга
+    document.addEventListener("click", function(e) {
+        if (e.target.classList.contains("remove-friend")) {
+            const index = e.target.getAttribute("data-index");
+            user.friends.splice(index, 1);
+            localStorage.setItem("user", JSON.stringify(user));
+            location.reload();
+        }
+    });
+
+    // Логаут
+    document.getElementById("logout-btn").addEventListener("click", () => {
+        localStorage.removeItem("user");
+        window.location.href = "index.html";
+    });
+
+});
+</script>
+
+</body>
+</html>

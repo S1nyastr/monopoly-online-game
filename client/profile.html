@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Профиль</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="with-menu">
+
+<aside class="left-menu">
+  <div class="logo">
+    <a href="index.html">
+      <img src="photo/logo.png" />
+    </a>
+  </div>
+
+  <nav class="menu-icons">
+    <a href="index.html"><i class="fas fa-home"></i></a>
+    <a href="lobby.html"><i class="fas fa-gamepad"></i></a>
+    <a href="market.html"><i class="fas fa-shopping-cart"></i></a>
+    <a href="friends.html"><i class="fas fa-user-friends"></i></a>
+  </nav>
+
+  <div class="bottom-profile">
+    <a href="profile.html">
+      <img id="sidebar-avatar" class="avatar">
+    </a>
+    <div class="profile-info">
+      <span id="sidebar-username"></span>
+      <a href="settings.html"><i class="fas fa-cog"></i></a>
+    </div>
+    <button id="logout-btn" class="logout">Выйти</button>
+  </div>
+</aside>
+
+<main class="profile-wrapper">
+  <div class="profile-card">
+    <img id="profile-avatar" class="profile-avatar">
+
+    <h1 id="profile-username"></h1>
+    <p id="profile-title" class="profile-title"></p>
+
+    <div class="level-box">
+      <div class="level-top">
+        <span>Уровень <strong id="level-number">1</strong></span>
+        <span id="xp-text">0 / 100 XP</span>
+      </div>
+      <div class="xp-bar">
+        <div id="xp-progress" class="xp-progress"></div>
+      </div>
+    </div>
+
+    <div class="profile-stats">
+      <div class="stat-box">
+        <span id="games-count">0</span>
+        <p>Матчей</p>
+      </div>
+      <div class="stat-box">
+        <span id="wins-count">0</span>
+        <p>Побед</p>
+      </div>
+      <div class="stat-box">
+        <span id="losses-count">0</span>
+        <p>Поражений</p>
+      </div>
+      <div class="stat-box">
+        <span id="winrate">0%</span>
+        <p>% Побед</p>
+      </div>
+    </div>
+
+    <div class="extra-info">
+      <p>⭐ Дата регистрации: <span id="join-date"></span></p>
+    </div>
+  </div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const token = localStorage.getItem("token");
+  const currentUser = JSON.parse(localStorage.getItem("user") || "null");
+
+  if (!token || !currentUser) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const profileId = params.get("id");
+
+  const sidebarAvatar = document.getElementById("sidebar-avatar");
+  const sidebarUsername = document.getElementById("sidebar-username");
+
+  sidebarAvatar.src = currentUser.avatar || currentUser.avatarUrl || "/uploads/avatars/default.png";
+  sidebarUsername.textContent = currentUser.username || "Игрок";
+
+  document.getElementById("logout-btn").addEventListener("click", () => {
+    localStorage.clear();
+    window.location.href = "login.html";
+  });
+
+  function formatDate(dateValue) {
+    if (!dateValue) return new Date().toLocaleDateString("ru-RU");
+    const d = new Date(dateValue);
+    if (Number.isNaN(d.getTime())) return new Date().toLocaleDateString("ru-RU");
+    return d.toLocaleDateString("ru-RU");
+  }
+
+  function getTitleByLevel(level) {
+    const safeLevel = Math.max(1, Number(level || 1));
+    if (safeLevel >= 30) return "Легенда";
+    if (safeLevel >= 20) return "Магнат";
+    if (safeLevel >= 10) return "Профессионал";
+    if (safeLevel >= 5) return "Игрок";
+    return "Новичок";
+  }
+
+  function getStableUserId(user) {
+    return String(user?.id || user?._id || user?.userId || "");
+  }
+
+  function normalizeProfileUser(user) {
+    return {
+      id: String(user?.id || user?._id || user?.userId || ""),
+      username: user?.username || "Игрок",
+      email: user?.email || "",
+      avatar: user?.avatar || user?.avatarUrl || "/uploads/avatars/default.png",
+      avatarUrl: user?.avatarUrl || user?.avatar || "/uploads/avatars/default.png",
+      role: user?.role || "user",
+      createdAt: user?.createdAt || null,
+
+      level: Math.max(1, Number(user?.level || 1)),
+      exp: Math.max(0, Number(user?.exp || user?.currentLevelExp || 0)),
+      currentLevelExp: Math.max(0, Number(user?.currentLevelExp || user?.exp || 0)),
+      expToNextLevel: Math.max(1, Number(user?.expToNextLevel || 100)),
+
+      gamesPlayed: Math.max(0, Number(user?.gamesPlayed || user?.games || 0)),
+      games: Math.max(0, Number(user?.games || user?.gamesPlayed || 0)),
+      wins: Math.max(0, Number(user?.wins || 0)),
+      losses: Math.max(0, Number(user?.losses || 0))
+    };
+  }
+
+  function renderProfile(rawUser) {
+    const user = normalizeProfileUser(rawUser);
+    const avatar = user.avatar || "/uploads/avatars/default.png";
+
+    document.getElementById("profile-avatar").src = avatar;
+    document.getElementById("profile-username").textContent = user.username || "Игрок";
+
+    const level = Math.max(1, Number(user.level || 1));
+    const exp = Math.max(0, Number(user.exp || user.currentLevelExp || 0));
+    const expToNextLevel = Math.max(1, Number(user.expToNextLevel || 100));
+    const progressPercent = Math.max(0, Math.min(100, Math.round((exp / expToNextLevel) * 100)));
+
+    document.getElementById("level-number").textContent = String(level);
+    document.getElementById("xp-text").textContent = `${exp} / ${expToNextLevel} XP`;
+    document.getElementById("xp-progress").style.width = `${progressPercent}%`;
+    document.getElementById("profile-title").textContent = getTitleByLevel(level);
+
+    const gamesPlayed = Math.max(0, Number(user.gamesPlayed || user.games || 0));
+    const wins = Math.max(0, Number(user.wins || 0));
+    const losses = Math.max(0, Number(user.losses || 0));
+    const winrate = gamesPlayed > 0 ? Math.round((wins / gamesPlayed) * 100) : 0;
+
+    document.getElementById("games-count").textContent = String(gamesPlayed);
+    document.getElementById("wins-count").textContent = String(wins);
+    document.getElementById("losses-count").textContent = String(losses);
+    document.getElementById("winrate").textContent = `${winrate}%`;
+    document.getElementById("join-date").textContent = formatDate(user.createdAt);
+
+    const myId = getStableUserId(currentUser);
+    const viewedId = getStableUserId(user);
+
+    if (!profileId || viewedId === myId) {
+      localStorage.setItem("user", JSON.stringify({
+        ...currentUser,
+        ...user,
+        id: user.id || currentUser.id || currentUser._id || currentUser.userId || "",
+        avatar,
+        avatarUrl: avatar,
+        level,
+        exp,
+        currentLevelExp: exp,
+        expToNextLevel,
+        gamesPlayed,
+        games: gamesPlayed,
+        wins,
+        losses
+      }));
+    }
+  }
+
+  async function fetchJson(url) {
+    const res = await fetch(url, {
+      method: "GET",
+      cache: "no-store",
+      headers: {
+        "Authorization": "Bearer " + token,
+        "Accept": "application/json"
+      }
+    });
+
+    let data = null;
+    try {
+      data = await res.json();
+    } catch {
+      data = null;
+    }
+
+    return { res, data };
+  }
+
+  try {
+    const myId = getStableUserId(currentUser);
+    const isMyProfile = !profileId || profileId === myId;
+
+    if (isMyProfile) {
+      const { res, data } = await fetchJson(`/api/user/me?t=${Date.now()}`);
+
+      if (res.ok && data?.user) {
+        renderProfile(data.user);
+        return;
+      }
+
+      renderProfile(currentUser);
+      return;
+    }
+
+    const { res, data } = await fetchJson(`/api/user/profile/${encodeURIComponent(profileId)}?t=${Date.now()}`);
+
+    if (res.ok && data?.user) {
+      renderProfile(data.user);
+      return;
+    }
+
+    renderProfile(currentUser);
+  } catch (err) {
+    console.error("Ошибка загрузки профиля:", err);
+    renderProfile(currentUser);
+  }
+});
+</script>
+
+</body>
+</html>

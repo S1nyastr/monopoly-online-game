@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Торговая площадка — Монополия Онлайн</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    body {
+      background: #0d1117;
+      color: #c9d1d9;
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+    }
+
+    .market-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .market-main {
+      flex: 1;
+      padding: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .market-card {
+      width: 100%;
+      max-width: 900px;
+      background: linear-gradient(180deg, #161b22 0%, #11161d 100%);
+      border: 1px solid #30363d;
+      border-radius: 20px;
+      padding: 50px 40px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .market-card::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(88,166,255,0.18) 0%, rgba(88,166,255,0) 70%);
+      pointer-events: none;
+    }
+
+    .market-card::after {
+      content: "";
+      position: absolute;
+      bottom: -100px;
+      left: -100px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(35,134,54,0.14) 0%, rgba(35,134,54,0) 70%);
+      pointer-events: none;
+    }
+
+    .market-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(88, 166, 255, 0.12);
+      color: #79c0ff;
+      border: 1px solid rgba(88, 166, 255, 0.25);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    .market-code {
+      font-size: 96px;
+      font-weight: 900;
+      line-height: 1;
+      margin: 0 0 14px;
+      letter-spacing: 4px;
+      color: #58a6ff;
+      text-shadow: 0 0 24px rgba(88, 166, 255, 0.18);
+    }
+
+    .market-title {
+      font-size: 34px;
+      margin: 0 0 14px;
+      color: #ffffff;
+    }
+
+    .market-text {
+      max-width: 650px;
+      margin: 0 auto 14px;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #8b949e;
+    }
+
+    .market-subtext {
+      max-width: 700px;
+      margin: 0 auto 30px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #6e7681;
+    }
+
+    .market-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin: 35px 0 30px;
+      text-align: left;
+    }
+
+    .market-feature {
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 14px;
+      padding: 16px 16px;
+    }
+
+    .market-feature i {
+      color: #58a6ff;
+      font-size: 18px;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .market-feature h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: #f0f6fc;
+    }
+
+    .market-feature p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #8b949e;
+    }
+
+    .market-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .market-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .market-btn-primary {
+      background: #238636;
+      color: white;
+      border: 1px solid #2ea043;
+    }
+
+    .market-btn-primary:hover {
+      background: #2ea043;
+      transform: translateY(-1px);
+    }
+
+    .market-btn-secondary {
+      background: #21262d;
+      color: #c9d1d9;
+      border: 1px solid #30363d;
+    }
+
+    .market-btn-secondary:hover {
+      background: #30363d;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 900px) {
+      .market-main {
+        padding: 20px;
+      }
+
+      .market-card {
+        padding: 36px 22px;
+      }
+
+      .market-code {
+        font-size: 72px;
+      }
+
+      .market-title {
+        font-size: 28px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .market-code {
+        font-size: 56px;
+      }
+
+      .market-title {
+        font-size: 24px;
+      }
+
+      .market-text,
+      .market-subtext {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body class="market-layout">
+
+  <aside class="left-menu">
+    <div class="logo">
+      <a href="index.html">
+        <img src="photo/logo.png" alt="Логотип" />
+      </a>
+    </div>
+
+    <nav class="menu-icons">
+      <a href="index.html"><i class="fas fa-home"></i></a>
+      <a href="lobby.html"><i class="fas fa-gamepad"></i></a>
+      <a href="market.html" class="active"><i class="fas fa-shopping-cart"></i></a>
+      <a href="friends.html"><i class="fas fa-user-friends"></i></a>
+    </nav>
+
+    <div class="bottom-profile">
+      <a href="profile.html">
+        <img id="user-avatar" src="https://via.placeholder.com/48?text=?" class="avatar" alt="Аватар" />
+      </a>
+      <div class="profile-info">
+        <span id="username-display">Загрузка...</span>
+        <a href="settings.html"><i class="fas fa-cog"></i></a>
+      </div>
+      <button id="logout-btn" class="logout" type="button">Выйти</button>
+    </div>
+  </aside>
+
+  <main class="market-main">
+    <section class="market-card">
+      <div class="market-label">
+        <i class="fas fa-tools"></i>
+        Раздел на реконструкции
+      </div>
+
+      <div class="market-code">404</div>
+
+      <h1 class="market-title">Торговая площадка ещё не открылась</h1>
+
+      <p class="market-text">
+        Похоже, этот раздел ещё в процессе разработки. Мы готовим полноценный маркет,
+        где можно будет покупать, продавать и просматривать игровые предметы.
+      </p>
+
+      <p class="market-subtext">
+        Скоро здесь появятся лоты, инвентарь, фильтры, редкие предметы, коллекционные
+        вещи и удобная система торговли между игроками.
+      </p>
+
+      <div class="market-features">
+        <div class="market-feature">
+          <i class="fas fa-box-open"></i>
+          <h3>Инвентарь</h3>
+          <p>Просмотр своих предметов, коллекций и редких наград.</p>
+        </div>
+
+        <div class="market-feature">
+          <i class="fas fa-tags"></i>
+          <h3>Лоты и цены</h3>
+          <p>Выставление предметов на продажу и покупка у других игроков.</p>
+        </div>
+
+        <div class="market-feature">
+          <i class="fas fa-filter"></i>
+          <h3>Фильтры</h3>
+          <p>Быстрый поиск по редкости, цене, категории и типу предмета.</p>
+        </div>
+
+        <div class="market-feature">
+          <i class="fas fa-gem"></i>
+          <h3>Редкие предметы</h3>
+          <p>Сувениры, уникальные украшения и коллекционные игровые вещи.</p>
+        </div>
+      </div>
+
+      <div class="market-actions">
+        <a href="lobby.html" class="market-btn market-btn-primary">
+          <i class="fas fa-arrow-left"></i>
+          Вернуться в лобби
+        </a>
+
+        <a href="index.html" class="market-btn market-btn-secondary">
+          <i class="fas fa-home"></i>
+          На главную
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user') || 'null');
+
+    if (!token || !user) {
+      window.location.href = 'login.html';
+    }
+
+    const usernameDisplay = document.getElementById('username-display');
+    const userAvatar = document.getElementById('user-avatar');
+    const logoutBtn = document.getElementById('logout-btn');
+
+    usernameDisplay.textContent = user?.username || 'Гость';
+    userAvatar.src = user?.avatar || '/uploads/avatars/default.png';
+
+    logoutBtn.addEventListener('click', () => {
+      localStorage.clear();
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>
